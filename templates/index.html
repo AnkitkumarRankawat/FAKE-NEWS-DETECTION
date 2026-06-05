@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main">
+    <div class="card">
+
+        <h1>Fake News Detection System</h1>
+        <p class="subtitle">Enter a news article and check whether it is Fake or True</p>
+
+        <form action="/predict" method="POST">
+            <label>Enter News Article</label>
+
+            <textarea
+                name="news"
+                rows="8"
+                placeholder="Paste your news content here..."
+                required></textarea>
+
+            <button type="submit">Check News</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h2>Prediction Result</h2>
+            <p class="prediction-text">{{ prediction }}</p>
+            <p class="confidence-text">Confidence: {{ confidence }}%</p>
+        </div>
+
+        <div class="pie-section">
+            <h2>Prediction Confidence Chart</h2>
+
+            <div class="pie-chart {{ chart_class }}" style="--percentage: {{ confidence }};">
+                <div class="pie-inner">
+                    <span>{{ confidence }}%</span>
+                </div>
+            </div>
+
+            <div class="legend">
+                <div>
+                    <span class="legend-box predicted"></span>
+                    {{ prediction }} - {{ confidence }}%
+                </div>
+                <div>
+                    <span class="legend-box remaining"></span>
+                    Other - {{ remaining }}%
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="analytics">
+            <h2>News Analytics Dashboard</h2>
+
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>44,898</h3>
+                    <p>Total Articles</p>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>23,481</h3>
+                    <p>Fake News</p>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>21,417</h3>
+                    <p>True News</p>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>97%</h3>
+                    <p>Accuracy</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="categories">
+            <h2>News Categories Distribution</h2>
+
+            <div class="category-grid">
+                <div class="category-card">
+                    
+                    <h3>Sports</h3>
+                    <p>5,200 Articles</p>
+                </div>
+
+                <div class="category-card">
+                    
+                    <h3>Technology</h3>
+                    <p>4,850 Articles</p>
+                </div>
+
+                <div class="category-card">
+                    
+                    <h3>Entertainment</h3>
+                    <p>6,100 Articles</p>
+                </div>
+
+                <div class="category-card">
+                    
+                    <h3>Politics</h3>
+                    <p>12,400 Articles</p>
+                </div>
+
+                <div class="category-card">
+                   
+                    <h3>Business</h3>
+                    <p>3,900 Articles</p>
+                </div>
+
+                <div class="category-card">
+                    
+                    <h3>World News</h3>
+                    <p>7,200 Articles</p>
+                </div>
+
+                <div class="category-card">
+                   
+                    <h3>Health</h3>
+                    <p>2,500 Articles</p>
+                </div>
+
+                <div class="category-card">
+                    <h3>Science</h3>
+                    <p>2,748 Articles</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
